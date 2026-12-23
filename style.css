@@ -192,3 +192,35 @@ dialog.zoom button{position:fixed;top:12px;right:16px;font-size:2rem;color:#fff;
   .cta-in{padding:var(--s5)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Baner CookieYes na środku ekranu (od analityka, Bartek 23.12). Sam baner ładuje GTM. */
+.cky-consent-container {
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: translate(-50%, -50%) !important;
+  width: 92% !important;
+  max-width: 560px !important;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  z-index: 9999999 !important;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25),
+              0 0 0 100vmax rgba(0, 0, 0, 0.55) !important;
+}
+.cky-consent-container .cky-consent-bar {
+  max-width: 100% !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+@media (max-width: 480px) {
+  .cky-consent-container {
+    width: 94% !important;
+    max-width: 94% !important;
+  }
+}
+/* Ikona ustawień cookie nad dolnym paskiem, żeby nie zasłaniała „Zadzwoń” */
+@media (max-width: 900px) {
+  .cky-btn-revisit-wrapper { bottom: 82px !important; }
+}
